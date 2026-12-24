@@ -74,7 +74,7 @@ impl LangInterpreter for Spanish {
             "dieciocho" | "decimoctavo" | "decimoctava" | "dieciochoavo" => b.put(b"18"),
             "diecinueve" | "decimonoveno" | "decimonovena" | "decinueveavo" => b.put(b"19"),
             "veinte" | "vigésimo" | "vigésima" | "veintavo" | "veinteavo" => b.put(b"20"),
-            "veintiuno" | "veintiuna" | "veintiunoavo" => b.put(b"21"),
+            "veintiuno" | "veintiuna" | "veintiún" | "veintiun" | "veintiunoavo" => b.put(b"21"),
             "veintidós" | "veintidos" | "veintidosavo" => b.put(b"22"),
             "veintitrés" | "veintitres" | "veintitresavo" => b.put(b"23"),
             "veinticuatro" | "veinticuatroavo" => b.put(b"24"),
@@ -280,6 +280,9 @@ mod tests {
         assert_text2digits!("décimo segundo", "12º");
         assert_text2digits!("decimosegundo", "12º");
         assert_text2digits!("duodécimo", "12º");
+        assert_text2digits!("veintiún", "21");
+        assert_text2digits!("veintiun", "21");
+        assert_text2digits!("veintiún mil", "21000");
     }
 
     #[test]
@@ -341,6 +344,7 @@ mod tests {
         );
         assert_replace_numbers!("Mil, doscientos, sesenta y seis.", "1000, 200, 66.");
         assert_replace_numbers!("Veintiuno, treinta y uno.", "21, 31.");
+        assert_replace_numbers!("Veintiún mil libros en veintiún días.", "21000 libros en 21 días.");
         assert_replace_numbers!("treinta y cuatro = treinta cuatro", "34 = 34");
     }
 
